@@ -22,9 +22,12 @@
     <% if user_signed_in? %>
       <% if current_user.admin? %>
         <br><%= link_to "商品の編集", edit_admin_item_path(@item.id), method: :get, class: "edit-btn" %>
-        <br><%= link_to "削除", "#", method: :delete, class:"destroy-btn" %>
+        <br><%= link_to "削除", admin_item_path(@item),
+                method: :delete,
+                data: { confirm: "本当に削除しますか？" },
+                class: "destroy-btn" %>
       <% else %>
-        <%= link_to "注文画面へ進む", item_orders_path(@item), class:"order-btn"%>
+        <%= link_to "商品一覧へ戻る", root_path %>
       <% end %>
     <% end %>
   </div>

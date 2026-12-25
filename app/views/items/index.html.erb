@@ -1,16 +1,33 @@
 <%= render "shared/header" %>
-<%#<h1 class="title-set">セット商品</h1>%>
+
 <div class="set-contents">
-  <% @items.each do |item| %>
-    <li class='set-list'>
-      <%= link_to item_path(item.id) do %>
-        <div class="list-image">
-          <%= image_tag item.image.variant(resize: '270x270') %>
-        </div>
-        <div class="list-item">
-          <%= item.item %>
-        </div>
-      <% end %>
-    </li>
+
+  <%= form_with url: new_order_path, method: :get, local: true do %>
+
+    <% @items.each do |item| %>
+
+      <div class="set-list">
+
+        <%= check_box_tag "item_ids[]", item.id, false %>
+
+        <%= link_to item_path(item.id) do %>
+
+          <div class="list-image">
+            <%= image_tag item.image.variant(resize: '270x270') %>
+          </div>
+
+          <div class="list-item">
+            <%= item.item %>
+          </div>
+
+        <% end %>
+
+      </div>
+
+    <% end %>
+
+    <%= submit_tag "選択した商品で注文する", class: "order-submit-btn" %>
+
   <% end %>
+
 </div>
