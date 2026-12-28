@@ -1,0 +1,44 @@
+
+services:
+  db:
+    image: mysql:5.7
+    platform: linux/amd64
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: shoppers_development
+    volumes:
+      - shoppers_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build:
+      context: .
+    image: shoppers-web:local
+    platform: linux/arm64
+    command: bundle exec rails server -b 0.0.0.0
+    volumes:
+      - .:/app
+      - shoppers_bundle:/usr/local/bundle
+      - shoppers_node_modules:/app/node_modules
+    environment:
+      RAILS_ENV: development
+      BUNDLE_PATH: /usr/local/bundle
+      DB_HOST: db
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  shoppers_db:
+  shoppers_bundle:
+    name: shoppers_bundle
+  shoppers_node_modules:
+    name: shoppers_node_modules

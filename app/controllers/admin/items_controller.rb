@@ -10,7 +10,7 @@ class Admin::ItemsController < ApplicationController
   end
 
   def create
-    @item = Item.create(item_params)
+    @item = Item.new(item_params)
     if @item.save
       redirect_to root_path
     else
@@ -29,6 +29,16 @@ class Admin::ItemsController < ApplicationController
       redirect_to root_path
     else
       render :edit
+    end
+  end
+
+  def destroy
+    @item = Item.find(params[:id])
+
+    if @item.destroy
+      redirect_to root_path, notice: "商品を削除しました。"
+    else
+      redirect_to root_path, alert: "注文に関連付けられている商品は削除できません。"
     end
   end
 

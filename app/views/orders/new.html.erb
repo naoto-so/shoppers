@@ -1,0 +1,31 @@
+<h1>注文内容の確認</h1>
+
+<h2>選択した商品</h2>
+
+<ul>
+  <% @items.each do |item| %>
+    <li><%= item.item %></li>
+  <% end %>
+</ul>
+
+<div class="order-form">
+  <%= form_with model: @order, url: orders_path, local: true do |form| %>
+
+    <% @items.each do |item| %>
+      <%= hidden_field_tag "item_ids[]", item.id %>
+    <% end %>
+
+    <div>
+      <%= form.label :request, "ご注文内容・ご要望" %>
+
+      <%= form.text_area :request,
+          placeholder: "例：りんご3個、牛乳2本、卵1パック",
+          rows: 10,
+          required: true %>
+    </div>
+
+    <%= form.submit "注文を確定する" %>
+  <% end %>
+</div>
+
+<%= link_to "商品一覧へ戻る", root_path %>

@@ -1,0 +1,20 @@
+<h1>注文詳細</h1>
+
+<p>注文番号：<%= @order.id %></p>
+<p>注文者：<%= @order.user.name %></p>
+<p>メールアドレス：<%= @order.user.email %></p>
+<p>電話番号：<%= @order.user.tel %></p>
+
+<h2>注文商品</h2>
+
+<ul>
+  <% @order.order_items.each do |order_item| %>
+    <li><%= order_item.item.item %></li>
+  <% end %>
+</ul>
+
+<h2>ご注文内容・ご要望</h2>
+
+<p><%= simple_format(@order.request) %></p>
+
+<%= link_to "注文一覧へ戻る", admin_orders_path %>
