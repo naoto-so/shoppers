@@ -1,66 +1,207 @@
-# アプリケーション名
-Shoppers
+# Shoppers
 
-# アプリケーション概要
-お買い物代行アプリ。
+**A shopping assistance web application built with Ruby on Rails.**
 
-アプリ上で買ってきて欲しい物を注文することができる。
+**Ruby on Railsで開発した買い物代行Webアプリケーションです。**
 
-# URL
-https://shoppers-38148.herokuapp.com/
+---
 
-# テスト用アカウント
-・Basic認証ID：shoppers_admin
+## English
 
-・Basic認証パスワード：38148
+### Overview
 
-・メールアドレス：
+Shoppers is a shopping assistance application that allows users to select products from a catalogue and submit orders containing multiple items.
 
-・パスワード：
+This application was originally developed during my TechCamp programming training. In December 2026, I revisited the project, rebuilt its local development environment using Docker, and improved its functionality.
 
-# 利用方法
-1．一覧ページのヘッダーから新規登録を行う
+### Features
 
-2．注文したい商品を積み上げていき、注文詳細画面に進む
+**User Features**
+- User registration and login
+- Browse available products
+- Select multiple products for one order
+- Preserve selected products when navigating between pages
+- Submit orders with additional requests
+- View order information
 
-3．注文内容を確認しリクエストを記載して注文確定する
+**Admin Features**
+- Manage products
+- View customer orders
+- Prevent deletion of products associated with existing orders
 
-# アプリケーションを作成した背景
-友人が買物代行サービスを始めたいと思っており、そのためのアプリケーションを必要としていた。自分自身もそういったサービスやアプリケーションに興味があったため、お買い物代行アプリを開発してみようと決めた。現代社会における高齢化や新型コロナウィルスの影響により外出が困難とされる方々に対し有意義なサービスであると考えた。
+### Development Highlights
 
-# 洗い出した要件
-https://docs.google.com/spreadsheets/d/1An_pez49KeCL_nDz16VDP1tPSFaTFhr3vSay2PVd7zc/edit#gid=982722306
+- Rebuilt the local development environment using Docker Compose.
+- Improved the order data structure using Active Record associations.
+- Implemented a multi-item ordering workflow.
+- Used `localStorage` to preserve product selections during navigation.
+- Added restrictions to prevent deletion of products associated with existing orders.
+- Managed changes using Git branches, commits, and GitHub Pull Requests.
 
-<!-- # 実装した機能についての画像やGIFおよびその説明 -->
+### Technologies
 
-# 実装予定の機能
-商品注文機能・注文確定機能を実装中。
+- Ruby 2.6.5
+- Ruby on Rails 6.0.5.1
+- MySQL 5.7
+- JavaScript
+- HTML / CSS
+- Docker / Docker Compose
+- Git / GitHub
 
-その後、フロント実装やメール通知機能を実装予定。
+### Local Setup
 
-# データベース設計
+**Prerequisites**
+- Git
+- Docker Desktop
 
-[![Image from Gyazo](https://i.gyazo.com/3ada22eb80bda206e916f41052e26053.png)](https://gyazo.com/3ada22eb80bda206e916f41052e26053)
+**1. Clone the repository**
 
-# 画面遷移図
+```bash
+git clone https://github.com/naoto-so/shoppers.git
+cd shoppers
+```
 
-[![Image from Gyazo](https://i.gyazo.com/8a37894cd7c182f1688b47bf3a98e3cd.png)](https://gyazo.com/8a37894cd7c182f1688b47bf3a98e3cd)
-[![Image from Gyazo](https://i.gyazo.com/f5c09859f57dc30bc4cc0d5917a3b19d.png)](https://gyazo.com/f5c09859f57dc30bc4cc0d5917a3b19d)
+**2. Configure environment variables**
 
-# 開発環境
-Ruby / Ruby on Rails / MySQL / GitHub / Heroku / Visual Studio Code / AWS
+```bash
+cp .env.example .env
+```
 
-# ローカルでの動作方法
-以下のコマンドを順に実行
+Edit `.env` and set your database password:
 
-% git clone https://shoppers-38148.herokuapp.com/
+```env
+DB_PASSWORD=your_password
+```
 
-% cd shoppers
+**3. Build and start the containers**
 
-% bundle install
+```bash
+docker compose up --build -d
+```
 
-% yarn install
+**4. Set up the database**
 
-# 工夫したポイント
-商品をアプリ上に掲載するのは管理者のみなので、出品に関する操作ができるのを管理者のみに制限した。
-deviseに導入されているadminという機能を使い管理者ユーザーを作成しアクションの制限とフロント実装により一般ユーザーが出品できないよう工夫した。
+```bash
+docker compose exec web bundle exec rails db:create db:migrate db:seed
+```
+
+**5. Open the application**
+
+Visit:
+
+http://localhost:3000
+
+### Stop the application
+
+```bash
+docker compose down
+```
+
+### Live Demo
+
+Not currently deployed.
+
+### Repository
+
+https://github.com/naoto-so/shoppers
+
+---
+
+## 日本語
+
+### アプリケーション概要
+
+Shoppersは、商品一覧から複数の商品を選択し、まとめて注文できる買い物代行Webアプリケーションです。
+
+TechCamp受講時に制作したアプリケーションをベースに、2026年12月にDockerを使用したローカル開発環境の再構築と機能の改修・改善を行いました。
+
+### 主な機能
+
+**ユーザー機能**
+- ユーザー登録・ログイン
+- 商品一覧の閲覧
+- 複数商品の選択とまとめての注文
+- ページ遷移時の商品選択状態の保持
+- 追加リクエストを含む注文の送信
+- 注文情報の確認
+
+**管理者機能**
+- 商品管理
+- 注文情報の確認
+- 注文に関連付けられた商品の削除制限
+
+### 開発で取り組んだこと
+
+- Docker Composeを使用したローカル開発環境の再構築
+- Active Recordの関連付けを利用した注文データ構造の改善
+- 複数商品をまとめて注文できる機能の実装
+- `localStorage`を利用したページ遷移時の商品選択状態の保持
+- 注文済み商品の削除を防止する制御の実装
+- Gitのブランチ・コミット管理およびGitHub Pull Requestを利用した変更管理
+
+### 使用技術
+
+- Ruby 2.6.5
+- Ruby on Rails 6.0.5.1
+- MySQL 5.7
+- JavaScript
+- HTML / CSS
+- Docker / Docker Compose
+- Git / GitHub
+
+### ローカル環境での起動方法
+
+**事前準備**
+- Git
+- Docker Desktop
+
+**1. リポジトリをクローン**
+
+```bash
+git clone https://github.com/naoto-so/shoppers.git
+cd shoppers
+```
+
+**2. 環境変数を設定**
+
+```bash
+cp .env.example .env
+```
+
+`.env`を編集し、データベースのパスワードを設定してください。
+
+```env
+DB_PASSWORD=your_password
+```
+
+**3. コンテナをビルドして起動**
+
+```bash
+docker compose up --build -d
+```
+
+**4. データベースをセットアップ**
+
+```bash
+docker compose exec web bundle exec rails db:create db:migrate db:seed
+```
+
+**5. アプリケーションにアクセス**
+
+ブラウザで以下を開いてください。
+
+http://localhost:3000
+
+### アプリケーションの停止
+
+```bash
+docker compose down
+```
+
+### 公開デモ
+
+現在、公開環境へのデプロイは行っていません。
+
+### GitHubリポジトリ
+
+https://github.com/naoto-so/shoppers
